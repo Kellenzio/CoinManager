@@ -14,7 +14,7 @@ Pubblicata su GitHub Pages, installata dalla schermata Home di Safari (modalità
 
 ## Struttura del codice
 
-- **Dati**: `localStorage["spese.data"]` → `D = { v, cats, tx, opt, inv, groups, learn, names, updated }` (versione dati `v` = 3).
+- **Dati**: `localStorage["spese.data"]` → `D = { v, cats, tx, opt, inv, groups, learn, names, updated }` (versione dati `v` = 3). Una spesa può avere `rb: [{ id, amt, date, note? }]` (rimborsi).
   - `cats[]`: `{ id, name, color (0–7 = palette del tema, oppure "#hex"), icon, type: "out"|"in", budget (centesimi), fallback, subs: [{ id, name }] }`
   - `tx[]`: `{ id, type, cat, sub, amt (centesimi), date "YYYY-MM-DD", note, ts, items?, sc? }`
     - `items[]` (prodotti dello scontrino): `{ n nome, r testo grezzo, p prezzo pagato in centesimi, sc, c categoria prodotto }`
@@ -116,6 +116,15 @@ Qualsiasi nuovo inserimento usa il **mese scelto con le frecce** (`S.month`): nu
 - «Versioni precedenti» (impostazioni → Backup automatico) apre il foglio `#sVers` (`openVers/drawVers/restoreVers`): l'elenco arriva dall'API `GET /commits?path=spese.json` con il token, quindi
   funziona anche se la pagina web di GitHub darebbe «404» (repository privato e nessun accesso nel browser). Toccando una versione si scarica `spese.json?ref=<sha>`, si passa da `sanitize()`
   e si applica con `applyData()` (poi il backup normale la riscrive come versione più recente). Non impostare `GH.sha` sulla versione vecchia: servirebbe lo sha attuale del file.
+
+## Rimborsi
+
+- Un rimborso **non è un movimento** (non è un'entrata): è `tx.rb` sulla spesa rimborsata. L'importo della spesa e la sua riga restano com'erano, con la dicitura verde «rimborsato X» (`.rbk`).
+  Nei totali, nei budget (anche condivisi), nei grafici e per categoria/sottocategoria conta il **costo netto** (`net(t) = amt − rimborsi`, usato da `sum`, `byCat`, `bySub` …),
+  **nel mese della spesa** anche se il rimborso arriva dopo. Gli importi degli scontrini (`sumG`) restano lordi. Gli investimenti (`cat === "invest"`) non sono rimborsabili.
+- Inserimento: nel foglio «Nuova spesa» la scheda **Rimborso** (`S.edit.type === "rb"`, `drawRefund/saveRefund`): importo, menu a tendina della spesa con frecce ‹ › per i mesi, data e nota.
+  La somma dei rimborsi non può superare la spesa. Nella spesa già salvata, sezione «Rimborsi» per vedere/eliminare i rimborsi o aggiungerne (`rbAdd`).
+  `sanitize()` valida `rb` (somma ≤ importo, max 20, solo spese non investimento); il CSV ha la colonna «Rimborsato».
 
 ## Tasto indietro del telefono
 

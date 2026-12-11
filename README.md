@@ -10,6 +10,9 @@ Funziona su iPhone, Android e computer.
   Ogni nuovo inserimento usa il **mese scelto con le frecce** in alto.
   **Selezione multipla**: tieni premuto su un movimento e tocca gli altri; poi elimina a blocco (con «Annulla»),
   assegna una categoria a tutti, cambia la data (o sposta di un mese) o duplicali in un altro mese.
+- **Rimborsi**: quando ricevi un rimborso lo segni dalla scheda *Rimborso* e scegli quale spesa rimborsa da un menu a tendina (con le frecce per i mesi precedenti;
+  gli investimenti non compaiono). La spesa resta con il suo importo e una dicitura verde «rimborsato»; il rimborso non conta come entrata ma riduce il costo netto
+  nei totali e nel budget della categoria, nel mese della spesa.
 - **Spese a rate**: su qualsiasi spesa scegli «A rate», il numero di rate (2–60) e la cadenza (mensile, bimestrale, trimestrale,
   semestrale, annuale, oppure un numero di mesi a scelta con il tasto **+**). L'app divide il totale e inserisce subito ogni rata nel mese giusto,
   nella categoria scelta. Aprendo una rata puoi cambiarla da sola oppure modificare **tutte le rate** (numero, cadenza, totale): vengono ricalcolate da capo.
